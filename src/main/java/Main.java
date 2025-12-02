@@ -9,6 +9,9 @@ public class Main {
             String input = sc.nextLine();
             System.out.println(input + ": command not found");
             status = input.equals("exit") ? 1 : 0;
+            if(status == 1){
+                System.exit(0);
+            }
         }
     }
 }
