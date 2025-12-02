@@ -7,11 +7,10 @@ public class Main {
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
             String input = sc.nextLine();
-            System.out.println(input + ": command not found");
-            status = input.equals("exit") ? 1 : 0;
-            if(status == 1){
+            if(input.equals("exit")){
                 System.exit(0);
             }
+            System.out.println(input + ": command not found");
         }
     }
 }
