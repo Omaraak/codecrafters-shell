@@ -14,7 +14,7 @@ public class Main {
                 if (input.substring(5).contains("echo") || input.substring(5).contains("exit") || input.substring(5).contains("type"))
                     System.out.println(input.substring(5) + " is a shell builtin" );
                 else
-                    System.out.println(input.substring(5) + " invalid_command: not found" );
+                    System.out.println(" invalid_command: not found" );
             } else
                 System.out.println(input + ": command not found");
         }
