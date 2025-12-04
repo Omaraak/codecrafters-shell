@@ -1,16 +1,19 @@
 package commands;
 
+import java.util.HashMap;
+
+import static commands.Utils.getCMD;
+
 public class CommandFactory {
     public static Command creat(String input) {
-        if (input.length()>=4) {
-            String command = input.substring(0, 4).toUpperCase();
-            CommandType cmd = CommandType.valueOf(command);
-            return switch (cmd) {
-                case EXIT -> new Exit();
-                case TYPE -> new Type(input);
-                case ECHO -> new Echo(input);
-            };
-        }
-        return null;
+        HashMap<CommandType, String> commands = getCMD(input);
+        if (commands.isEmpty())
+            return null;
+        return switch (commands.entrySet().iterator().next().getKey()) {
+            case exit -> new Exit();
+            case type -> new Type(commands);
+            case echo -> new Echo(commands);
+        };
     }
 }
+

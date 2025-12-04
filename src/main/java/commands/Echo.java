@@ -1,11 +1,13 @@
 package commands;
 
+import java.util.HashMap;
+
 public class Echo implements Command {
-    String input;
-    public Echo(String input) {
-        this.input = input;
+    HashMap<CommandType, String> command;
+    public Echo(HashMap<CommandType, String> command) {
+        this.command = command;
     }
     public void executing(){
-        System.out.println(input.substring(5));
+        System.out.println(command.entrySet().iterator().next().getValue());
     }
 }

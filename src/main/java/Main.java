@@ -1,7 +1,7 @@
 import commands.Command;
 import commands.CommandFactory;
-import commands.CommandType;
 
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
