@@ -14,17 +14,19 @@ public class ExternalPrograms implements Command {
 
     @Override
     public void executing() {
-        String[] original = input.split(" ");
-        String[] args = Arrays.copyOfRange(original, 1, original.length);
-        Path path = getExecutablePath(original[0]);
-        Runtime runtime = Runtime.getRuntime();
+        String[] args = input.split(" ");
+        Path path = getExecutablePath(args[0]);
         try{
             if (path != null) {
-                runtime.exec(path.toString(), args);
+                ProcessBuilder pb = new ProcessBuilder(args);
+                pb.inheritIO();
+                Process process = pb.start();
+                process.waitFor();
+                Thread.sleep(100);
             } else
                 System.out.println(input + ": command not found");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        } catch (IOException | InterruptedException e) {
+
         }
     }
 }
