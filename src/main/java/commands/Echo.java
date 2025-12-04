@@ -1,10 +1,11 @@
 package commands;
 
 public class Echo implements Command {
-    @Override
-    public void executing(String input) {
-        System.out.println(input.substring(5));
+    String input;
+    public Echo(String input) {
+        this.input = input;
     }
     public void executing(){
+        System.out.println(input.substring(5));
     }
 }
