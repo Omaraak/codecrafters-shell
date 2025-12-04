@@ -1,5 +1,9 @@
-package commands;
+package utils;
 
+import commands.CommandType;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 
 public class Utils {
@@ -19,5 +23,16 @@ public class Utils {
             }
         }
         return command;
+    }
+
+    public static Path getExecutablePath(String input) {
+        String[] paths = System.getenv("PATH").split(":");
+        for (String path : paths) {
+            Path p = Paths.get(path + "/" + input);
+            boolean isExe = Files.isExecutable(p);
+            if (isExe)
+                return p;
+        }
+            return null;
     }
 }

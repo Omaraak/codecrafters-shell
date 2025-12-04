@@ -10,12 +10,8 @@ public class Main {
         while(true){
             System.out.print("$ ");
             String input = sc.nextLine();
-
             Command command = CommandFactory.creat(input);
-            if(command != null)
-                command.executing();
-            else
-                System.out.println(input + ": command not found");
+            command.executing();
         }
     }
 }
